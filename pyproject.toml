@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "darts-compare"
+dynamic = ["version"]
+description = "Compare two darts players side by side: averages, 180s, checkouts, form and every meeting, in the terminal or as a picture to share."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Darts API" }]
+keywords = ["darts", "pdc", "darts statistics", "darts averages", "head to head", "player comparison", "180s", "checkouts", "order of merit", "sports data"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = ["dartsapi>=1.0", "Pillow>=10.1"]
+
+[project.scripts]
+darts-compare = "darts_compare.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://dartsapi.com"
+Documentation = "https://dartsapi.com/documentation"
+Source = "https://github.com/DartsAPI/compare-two-players"
+Issues = "https://github.com/DartsAPI/compare-two-players/issues"
+Support = "https://dartsapi.com/support"
+
+[tool.hatch.version]
+path = "src/darts_compare/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/darts_compare"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/darts_compare"]
