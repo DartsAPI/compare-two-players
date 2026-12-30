@@ -7,7 +7,7 @@ The figures come from the [Darts API](https://dartsapi.com), which holds darts r
 [Website](https://dartsapi.com) · [Documentation](https://dartsapi.com/documentation) · [Get a free key](https://dartsapi.com/free-api-key) · [Plans](https://dartsapi.com/pricing) · [Support](https://dartsapi.com/support)
 
 ```bash
-pip install git+https://github.com/DartsAPI/compare-two-players
+pip install darts-compare
 darts-compare "Luke Littler" "Luke Humphries"
 ```
 
